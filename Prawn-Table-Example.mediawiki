@@ -2,24 +2,24 @@
 
 Add to gemfile:
 
-`	gem 'prawn'`
-	`gem 'prawn-table'`
+	gem 'prawn'
+        gem 'prawn-table'
 
 In `config/initializers/mime_types.rb`
 
-     `Mime::Type.register "application/pdf", :pdf`
-``
+     Mime::Type.register "application/pdf", :pdf
+
 
 run bundle install
 
 Create the pdfs directory and the invoice_pdf.rb document (rename it to suit your needs):
 
-	`app/pdfs/invoice_pdf.rb`
+	app/pdfs/invoice_pdf.rb
 
 
 Go to the relevant controller and add in the relevant code. Here is mine:
 
-`def show
+def show
    		@invoice = Invoice.find(params[:id])
    		@jobs = Job.where(invoice: @invoice)
 
@@ -31,12 +31,12 @@ Go to the relevant controller and add in the relevant code. Here is mine:
    				send_data pdf.render, filename: "Invoice #{@invoice.invoice_no}", type: "application/pdf", disposition: "inline"
    			end
    		end
-   	end`
+   	end
 
 
 Here is my invoice_pdf.rb ruby file
 
-`class InvoicePdf < Prawn::Document
+class InvoicePdf < Prawn::Document
 
 	require 'prawn'
 	def initialize(jobs, invoice)
