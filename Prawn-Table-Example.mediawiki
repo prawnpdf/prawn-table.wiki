@@ -19,7 +19,7 @@ Create the pdfs directory and the invoice_pdf.rb document (rename it to suit you
 
 Go to the relevant controller and add in the relevant code. Here is mine:
 
-def show
+     def show
    		@invoice = Invoice.find(params[:id])
    		@jobs = Job.where(invoice: @invoice)
 
