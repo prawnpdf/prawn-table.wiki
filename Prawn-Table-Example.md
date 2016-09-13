@@ -1,5 +1,7 @@
 # Example of How to Set up a Prawn Table in Rails
 
+(Apologies for the formatting - could not get it right when pasting it all here -you'll have to fiddle around but i think it will help you).
+
 Add to gemfile:
 
 	gem 'prawn'
