@@ -21,6 +21,7 @@ Create the pdfs directory and the invoice_pdf.rb document (rename it to suit you
 
 Go to the relevant controller and add in the relevant code. Here is mine:
 
+```ruby
      def show
    		@invoice = Invoice.find(params[:id])
    		@jobs = Job.where(invoice: @invoice)
@@ -34,14 +35,15 @@ Go to the relevant controller and add in the relevant code. Here is mine:
    			end
    		end
    	end
-
+```
 
 Here is my invoice_pdf.rb ruby file
 
-`class InvoicePdf < Prawn::Document`
-	`require 'prawn'`
-	`def initialize(jobs, invoice)`
-		`super(top_margin: 70)		`
+```ruby
+class InvoicePdf < Prawn::Document
+	require 'prawn'
+	def initialize(jobs, invoice)
+		`super(top_margin: 70)		
 		`@jobs = jobs`
 		`@invoice = invoice`
 
@@ -54,8 +56,8 @@ Here is my invoice_pdf.rb ruby file
 		`[supplier_address = @jobs.first.level.building.project.client.supplier.address],`
 		`[supplier_abn_acn = @jobs.first.level.building.project.client.supplier.abn_acn]]`
 	`end`
-`end`
-
+end
+```
 
 And as for the specifics of creating tables:
 
