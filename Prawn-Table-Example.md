@@ -59,6 +59,6 @@ end
 
 And as for the specifics of creating tables:
 
-The (http://prawnpdf.org/prawn-table-manual.pdf)[documentation for prawn table manual] is very, very good.
+The [documentation for prawn table manual](http://prawnpdf.org/prawn-table-manual.pdf) is very, very good.
 
 I hope this helps someone.
