@@ -37,7 +37,7 @@ def show
 end
 ```
 
-Here is my invoice_pdf.rb ruby file
+Here is my `invoice_pdf.rb` ruby file
 
 ```ruby
 require 'prawn'
@@ -59,8 +59,6 @@ end
 
 And as for the specifics of creating tables:
 
-The documentation for prawn is very, very good.
-http://prawnpdf.org/prawn-table-manual.pdf
-
+The (http://prawnpdf.org/prawn-table-manual.pdf)[documentation for prawn table manual] is very, very good.
 
 I hope this helps someone.
