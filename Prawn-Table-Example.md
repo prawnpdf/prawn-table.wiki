@@ -4,15 +4,15 @@
 
 Add to gemfile:
 
-	gem 'prawn'
-        gem 'prawn-table'
+    gem 'prawn'
+    gem 'prawn-table'
 
 In `config/initializers/mime_types.rb`
 
      Mime::Type.register "application/pdf", :pdf
 
 
-run bundle install
+run `bundle install`
 
 Create the pdfs directory and the invoice_pdf.rb document (rename it to suit your needs):
 
