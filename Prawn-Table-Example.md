@@ -4,20 +4,24 @@
 
 Add to gemfile:
 
+```ruby
     gem 'prawn'
     gem 'prawn-table'
+```
 
 In `config/initializers/mime_types.rb`
 
+```ruby
      Mime::Type.register "application/pdf", :pdf
-
+```
 
 run `bundle install`
 
 Create the pdfs directory and the invoice_pdf.rb document (rename it to suit your needs):
 
+```ruby
 	app/pdfs/invoice_pdf.rb
-
+```
 
 Go to the relevant controller and add in the relevant code. Here is mine:
 
@@ -42,19 +46,20 @@ Here is my `invoice_pdf.rb` ruby file
 ```ruby
 require 'prawn'
 class InvoicePdf < Prawn::Document
-	def initialize(jobs, invoice)
-		super(top_margin: 70)		
-		@jobs = jobs
-		@invoice = invoice
-		table client_information
-	end
+  def initialize(jobs, invoice)
+    super(top_margin: 70)
+    @jobs = jobs
+    @invoice = invoice
+    table client_information
+  end
 
-	def client_information
-		[[supplier_name = @jobs.first.level.building.project.client.supplier.name],
-		[supplier_address = @jobs.first.level.building.project.client.supplier.address],
-		[supplier_abn_acn = @jobs.first.level.building.project.client.supplier.abn_acn]]
-	end
+  def client_information
+    [[supplier_name = @jobs.first.level.building.project.client.supplier.name],
+     [supplier_address = @jobs.first.level.building.project.client.supplier.address],
+     [supplier_abn_acn = @jobs.first.level.building.project.client.supplier.abn_acn]]
+  end
 end
+
 ```
 
 And as for the specifics of creating tables:
