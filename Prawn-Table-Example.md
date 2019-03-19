@@ -15,7 +15,7 @@ In `config/initializers/mime_types.rb`
 
 run `bundle install`
 
-Create the pdfs directory and the invoice_pdf.rb document (rename it to suit your needs):
+Create the pdfs directory and the `invoice_pdf.rb` document (rename it to suit your needs):
 
 ```ruby
 	app/pdfs/invoice_pdf.rb
